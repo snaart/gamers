@@ -1,0 +1,128 @@
+extends Node2D
+
+const CAPSULE_SCENE := preload("res://scenes/capsule.tscn")
+const Capsule := preload("res://scripts/capsule.gd")
+const MAX_PULL := 96.0
+const GROUND_Y := 434.0
+const NAMES := ["Искра", "Стриж", "Комета"]
+const ABILITIES := ["лазеры вокруг", "рывок вперёд", "пике с ударной волной"]
+
+@export var layout: PackedScene
+@export var level_number := 1
+@export var level_name: String
+@export var capsule_textures: Array[Texture2D]
+@export_range(0.25, 1.0, 0.05) var flight_time_scale := 0.5
+@export var landscape_tint := Color.WHITE
+
+@onready var rest: Vector2 = $Perch.position
+@onready var band: Line2D = $Band
+@onready var camera: Camera2D = $Camera2D
+@onready var status: Label = $HUD/Info/Status
+@onready var hint: Label = $HUD/Info/Hint
+@onready var shot_timer: Timer = $ShotTimer
+
+var gravity := float(ProjectSettings.get_setting("physics/2d/default_gravity"))
+var available: Array[int] = [0, 0, 0]
+var capsule: Capsule
+var selected := 0
+var dragging := false
+var won := false
+var enemies := 0
+
+
+func _ready() -> void:
+	var blocks := layout.instantiate()
+	add_child(blocks)
+	$Landscape.modulate = landscape_tint
+	for target in blocks.get_children():
+		if target.is_in_group("targets") and target.enemy:
+			enemies += 1
+			target.defeated.connect(_on_enemy_defeated)
+	$HUD/Info/Title.text = level_name
+	_show_enemies()
+	_load_capsule(available[0])
+
+
+func _load_capsule(index: int) -> void:
+	if is_instance_valid(capsule):
+		capsule.queue_free()
+	selected = index
+	capsule = CAPSULE_SCENE.instantiate()
+	capsule.kind = index
+	capsule.position = rest
+	capsule.get_node("Sprite2D").texture = capsule_textures[index]
+	add_child(capsule)
+	camera.position = Vector2(480, 270)
+	$QueueLabel.hide()
+	hint.text = "%s · потяни и отпусти." % NAMES[index]
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if won or not is_instance_valid(capsule):
+		return
+	if capsule.flying:
+		return
+	if event is InputEventMouseMotion and dragging:
+		_aim(_world_position(event))
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			dragging = _world_position(event).distance_to(capsule.position) <= 25.0
+		elif dragging:
+			dragging = false
+			_launch()
+
+
+func _world_position(event: InputEventMouse) -> Vector2:
+	return get_canvas_transform().affine_inverse() * event.position
+
+
+func _aim(pointer: Vector2) -> void:
+	capsule.position = rest + (pointer - rest).limit_length(MAX_PULL)
+	capsule.position.y = minf(capsule.position.y, GROUND_Y - 20.0)
+	band.set_point_position(1, capsule.position)
+
+
+
+func _launch() -> void:
+	band.set_point_position(1, rest)
+	var velocity := (rest - capsule.position) * Capsule.SPEED
+	if capsule.position.distance_to(rest) < 5.0:
+		capsule.position = rest
+		return
+	available.erase(selected)
+	capsule.launch(velocity)
+	shot_timer.start()
+
+
+func _physics_process(_delta: float) -> void:
+	if is_instance_valid(capsule) and capsule.flying:
+		camera.position.x = capsule.position.x
+		camera.position.y = minf(capsule.position.y, 270.0)
+
+
+func _on_shot_timeout() -> void:
+	if won:
+		return
+	if available.is_empty():
+		hint.text = "Капсулы закончились. Нажми «Заново»."
+		return
+	_load_capsule(available[0])
+
+
+func _on_enemy_defeated() -> void:
+	enemies -= 1
+	_show_enemies()
+	if enemies > 0:
+		return
+	won = true
+	shot_timer.stop()
+	status.text = "Победа"
+	hint.text = "Нажми «Заново», чтобы сыграть ещё раз."
+
+
+func _show_enemies() -> void:
+	status.text = "Роботов осталось: %d" % enemies
+
+
+func _on_retry_pressed() -> void:
+	get_tree().reload_current_scene()
