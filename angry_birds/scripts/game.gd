@@ -80,10 +80,18 @@ func _aim(pointer: Vector2) -> void:
 	capsule.position = rest + (pointer - rest).limit_length(MAX_PULL)
 	capsule.position.y = minf(capsule.position.y, GROUND_Y - 20.0)
 	band.set_point_position(1, capsule.position)
-
+	var dots := $Trajectory as Node2D
+	var velocity := (rest - capsule.position) * Capsule.SPEED
+	for index in range(dots.get_child_count()):
+		var time := 0.06 * (index + 1)
+		var dot: Polygon2D = dots.get_child(index)
+		dot.position = capsule.position + velocity * time + Vector2.DOWN * gravity * time * time / 2.0
+		dot.visible = dot.position.y < GROUND_Y - 19.0
+	dots.visible = capsule.position.distance_to(rest) >= 5.0
 
 
 func _launch() -> void:
+	$Trajectory.hide()
 	band.set_point_position(1, rest)
 	var velocity := (rest - capsule.position) * Capsule.SPEED
 	if capsule.position.distance_to(rest) < 5.0:
