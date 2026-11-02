@@ -9,6 +9,9 @@ signal defeated
 
 @onready var health := durability
 
+var next_damage_frame := 0
+
+
 func _ready() -> void:
 	add_to_group("targets")
 
@@ -22,9 +25,11 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 
 func damage(amount: int) -> void:
-	if health <= 0:
+	var frame := Engine.get_physics_frames()
+	if health <= 0 or frame < next_damage_frame:
 		return
 	health -= amount
+	next_damage_frame = frame + ceili(Engine.physics_ticks_per_second * 0.18)
 	if health > 0:
 		$Sprite2D.texture = cracked_texture
 		return
