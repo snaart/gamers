@@ -17,12 +17,13 @@ const ABILITIES := ["лазеры вокруг", "рывок вперёд", "п�
 @onready var rest: Vector2 = $Perch.position
 @onready var band: Line2D = $Band
 @onready var camera: Camera2D = $Camera2D
+@onready var queue: HBoxContainer = $Queue
 @onready var status: Label = $HUD/Info/Status
 @onready var hint: Label = $HUD/Info/Hint
 @onready var shot_timer: Timer = $ShotTimer
 
 var gravity := float(ProjectSettings.get_setting("physics/2d/default_gravity"))
-var available: Array[int] = [0, 0, 0]
+var available: Array[int] = [0, 1, 2]
 var capsule: Capsule
 var selected := 0
 var dragging := false
@@ -38,9 +39,24 @@ func _ready() -> void:
 		if target.is_in_group("targets") and target.enemy:
 			enemies += 1
 			target.defeated.connect(_on_enemy_defeated)
+	for index in range(NAMES.size()):
+		var button := TextureButton.new()
+		button.texture_normal = capsule_textures[index]
+		button.ignore_texture_size = true
+		button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		button.custom_minimum_size = Vector2(39, 39)
+		button.focus_mode = Control.FOCUS_NONE
+		button.tooltip_text = NAMES[index]
+		button.pressed.connect(_select_capsule.bind(index))
+		queue.add_child(button)
 	$HUD/Info/Title.text = level_name
 	_show_enemies()
 	_load_capsule(available[0])
+
+
+func _select_capsule(index: int) -> void:
+	if not won and not dragging and not capsule.flying:
+		_load_capsule(index)
 
 
 func _load_capsule(index: int) -> void:
@@ -53,7 +69,11 @@ func _load_capsule(index: int) -> void:
 	capsule.get_node("Sprite2D").texture = capsule_textures[index]
 	add_child(capsule)
 	camera.position = Vector2(480, 270)
-	$QueueLabel.hide()
+	for slot in range(NAMES.size()):
+		var button: TextureButton = queue.get_child(slot)
+		button.visible = slot in available and slot != selected
+		button.disabled = false
+	$QueueLabel.visible = available.size() > 1
 	hint.text = "%s · потяни и отпусти." % NAMES[index]
 
 
@@ -98,6 +118,8 @@ func _launch() -> void:
 		capsule.position = rest
 		return
 	available.erase(selected)
+	for button in queue.get_children():
+		button.disabled = true
 	capsule.launch(velocity)
 	shot_timer.start()
 

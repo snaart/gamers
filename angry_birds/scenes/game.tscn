@@ -1,9 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/landscape.tscn" id="2"]
 [ext_resource type="Texture2D" path="res://art/sling.svg" id="3"]
 [ext_resource type="Texture2D" path="res://art/spark.svg" id="4"]
+[ext_resource type="Texture2D" path="res://art/swift.svg" id="5"]
+[ext_resource type="Texture2D" path="res://art/comet.svg" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/layout_1.tscn" id="7"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
@@ -16,7 +18,7 @@ size = Vector2(24, 1040)
 script = ExtResource("1")
 layout = ExtResource("7")
 level_name = "Мшистая пристань"
-capsule_textures = Array[Texture2D]([ExtResource("4")])
+capsule_textures = Array[Texture2D]([ExtResource("4"), ExtResource("5"), ExtResource("6")])
 
 [node name="Landscape" parent="." instance=ExtResource("2")]
 
