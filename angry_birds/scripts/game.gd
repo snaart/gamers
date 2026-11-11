@@ -46,7 +46,7 @@ func _ready() -> void:
 		button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 		button.custom_minimum_size = Vector2(39, 39)
 		button.focus_mode = Control.FOCUS_NONE
-		button.tooltip_text = NAMES[index]
+		button.tooltip_text = NAMES[index] + " · " + ABILITIES[index]
 		button.pressed.connect(_select_capsule.bind(index))
 		queue.add_child(button)
 	$HUD/Info/Title.text = level_name
@@ -74,13 +74,17 @@ func _load_capsule(index: int) -> void:
 		button.visible = slot in available and slot != selected
 		button.disabled = false
 	$QueueLabel.visible = available.size() > 1
-	hint.text = "%s · потяни и отпусти." % NAMES[index]
+	hint.text = "%s · потяни и отпусти. Пробел в полёте: %s." % [NAMES[index], ABILITIES[index]]
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if won or not is_instance_valid(capsule):
 		return
 	if capsule.flying:
+		if event is InputEventKey and not shot_timer.is_stopped() and event.physical_keycode == KEY_SPACE and event.pressed and not event.echo and not capsule.used:
+			capsule.activate()
+			shot_timer.start()
+			hint.text = "%s · способность использована." % NAMES[selected]
 		return
 	if event is InputEventMouseMotion and dragging:
 		_aim(_world_position(event))
