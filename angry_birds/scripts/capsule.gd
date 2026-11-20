@@ -5,6 +5,7 @@ enum Kind { LASER, DASH, DIVE }
 const SPEED := 11.0
 const LASER_RADIUS := 145.0
 const WAVE_RADIUS := 105.0
+const STONE_LAYER := 2
 
 var kind := 0
 var used := false
@@ -75,15 +76,27 @@ func _pulse(radius: float, amount: int, glow: Color, lasers: bool) -> void:
 		var direction: Vector2 = target.global_position - global_position
 		if direction.length() <= radius:
 			if lasers:
+				var hit := _laser_endpoint(direction)
+				if not hit.is_empty():
+					if hit.collider != target:
+						continue
+					direction = hit.position - global_position
 				_beam(effect, direction, glow, 5.0)
 			target.damage(amount)
 	if lasers:
 		for index in range(16):
 			var direction := Vector2.from_angle(TAU * index / 16.0) * radius
-			_beam(effect, direction, glow, 2.0)
+			var hit := _laser_endpoint(direction)
+			var endpoint: Vector2 = hit.position - global_position if not hit.is_empty() else direction
+			_beam(effect, endpoint, glow, 2.0)
 	var fade := effect.create_tween()
 	fade.tween_property(effect, "modulate:a", 0.0, 0.42)
 	fade.tween_callback(effect.queue_free)
+
+
+func _laser_endpoint(direction: Vector2) -> Dictionary:
+	var ray := PhysicsRayQueryParameters2D.create(global_position, global_position + direction, STONE_LAYER)
+	return get_world_2d().direct_space_state.intersect_ray(ray)
 
 
 func _beam(effect: Node2D, endpoint: Vector2, glow: Color, width: float) -> void:
