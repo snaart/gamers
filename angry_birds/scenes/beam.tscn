@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/target.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/beam.svg" id="2"]
+[ext_resource type="Texture2D" path="res://art/beam_damaged.svg" id="3"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(144, 24)
+
+[node name="Beam" type="RigidBody2D"]
+mass = 1.1
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("1")
+enemy = false
+durability = 2
+impact_threshold = 160.0
+cracked_texture = ExtResource("3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape")

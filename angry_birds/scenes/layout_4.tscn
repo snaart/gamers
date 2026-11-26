@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/beam.tscn" id="beam"]
+[ext_resource type="PackedScene" path="res://scenes/crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/robot.tscn" id="robot"]
+[ext_resource type="PackedScene" path="res://scenes/stone.tscn" id="stone"]
+[ext_resource type="Texture2D" path="res://art/bridgework.svg" id="bridgework"]
+
+[node name="Outpost" type="Node2D"]
+
+[node name="Facade1" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(786, 434)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("bridgework")
+offset = Vector2(0, -113)
+modulate = Color(0.9, 0.94, 0.95, 0.8)
+
+[node name="Robot1" parent="." instance=ExtResource("robot")]
+position = Vector2(625, 413)
+
+[node name="Stone2" parent="." instance=ExtResource("stone")]
+position = Vector2(734, 410)
+
+[node name="Crate3" parent="." instance=ExtResource("crate")]
+position = Vector2(734, 362)
+
+[node name="Stone4" parent="." instance=ExtResource("stone")]
+position = Vector2(830, 410)
+
+[node name="Stone5" parent="." instance=ExtResource("stone")]
+position = Vector2(830, 362)
+
+[node name="Beam6" parent="." instance=ExtResource("beam")]
+position = Vector2(782, 326)
+
+[node name="Robot7" parent="." instance=ExtResource("robot")]
+position = Vector2(782, 413)
+
+[node name="Stone8" parent="." instance=ExtResource("stone")]
+position = Vector2(936, 410)
+
+[node name="Crate9" parent="." instance=ExtResource("crate")]
+position = Vector2(936, 362)
+
+[node name="Robot10" parent="." instance=ExtResource("robot")]
+position = Vector2(936, 317)
