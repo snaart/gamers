@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/game.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/layout_8.tscn" id="2"]
+
+[node name="Level8" instance=ExtResource("1")]
+layout = ExtResource("2")
+level_number = 8
+level_name = "Янтарная цитадель"
+landscape_tint = Color(1.0, 0.87, 0.73, 1)

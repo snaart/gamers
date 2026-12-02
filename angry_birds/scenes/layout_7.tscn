@@ -1,0 +1,78 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/beam.tscn" id="beam"]
+[ext_resource type="PackedScene" path="res://scenes/crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/robot.tscn" id="robot"]
+[ext_resource type="PackedScene" path="res://scenes/stone.tscn" id="stone"]
+[ext_resource type="Texture2D" path="res://art/keep.svg" id="keep"]
+
+[ext_resource type="PackedScene" path="res://scenes/guard.tscn" id="guard"]
+
+[node name="Outpost" type="Node2D"]
+
+[node name="Facade1" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(846, 434)
+scale = Vector2(1.16, 1.16)
+texture = ExtResource("keep")
+offset = Vector2(0, -128)
+modulate = Color(0.9, 0.94, 0.95, 0.8)
+
+[node name="RearKeep" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(1082, 434)
+scale = Vector2(0.61, 0.75)
+texture = ExtResource("keep")
+offset = Vector2(0, -128)
+modulate = Color(0.82, 0.85, 0.92, 0.78)
+
+[node name="Stone1" parent="." instance=ExtResource("stone")]
+position = Vector2(742, 410)
+
+[node name="Stone2" parent="." instance=ExtResource("stone")]
+position = Vector2(742, 362)
+
+[node name="Stone3" parent="." instance=ExtResource("stone")]
+position = Vector2(742, 314)
+
+[node name="Stone4" parent="." instance=ExtResource("stone")]
+position = Vector2(742, 266)
+
+[node name="Crate5" parent="." instance=ExtResource("crate")]
+position = Vector2(838, 410)
+
+[node name="Stone6" parent="." instance=ExtResource("stone")]
+position = Vector2(838, 362)
+
+[node name="Stone7" parent="." instance=ExtResource("stone")]
+position = Vector2(838, 314)
+
+[node name="Stone8" parent="." instance=ExtResource("stone")]
+position = Vector2(838, 266)
+
+[node name="Beam9" parent="." instance=ExtResource("beam")]
+position = Vector2(790, 230)
+
+[node name="Robot10" parent="." instance=ExtResource("robot")]
+position = Vector2(790, 413)
+
+[node name="Robot11" parent="." instance=ExtResource("robot")]
+position = Vector2(790, 197)
+
+[node name="Stone12" parent="." instance=ExtResource("stone")]
+position = Vector2(1049, 410)
+
+[node name="Stone13" parent="." instance=ExtResource("stone")]
+position = Vector2(1049, 362)
+
+[node name="Beam14" parent="." instance=ExtResource("beam")]
+position = Vector2(1070, 326)
+
+[node name="Robot15" parent="." instance=ExtResource("guard")]
+position = Vector2(1105, 293)
+
+[node name="Stone16" parent="." instance=ExtResource("stone")]
+position = Vector2(1097, 410)
+
+[node name="Stone17" parent="." instance=ExtResource("stone")]
+position = Vector2(1097, 362)
