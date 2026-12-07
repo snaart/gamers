@@ -150,8 +150,14 @@ func _on_enemy_defeated() -> void:
 		return
 	won = true
 	shot_timer.stop()
-	status.text = "Победа"
-	hint.text = "Нажми «Заново», чтобы сыграть ещё раз."
+	var reward := Progress.earn(level_number, available.size())
+	status.text = "Победа  ·  +%d XP" % reward if reward > 0 else "Победа"
+	hint.text = "Открывается следующий уровень…" if level_number < Progress.LEVEL_COUNT else "Возвращаемся на карту…"
+	await get_tree().create_timer(1.6, true, false, true).timeout
+	if level_number < Progress.LEVEL_COUNT:
+		get_tree().change_scene_to_file("res://scenes/level_%d.tscn" % (level_number + 1))
+	else:
+		_on_menu_pressed()
 
 
 func _show_enemies() -> void:
@@ -160,3 +166,7 @@ func _show_enemies() -> void:
 
 func _on_retry_pressed() -> void:
 	get_tree().reload_current_scene()
+
+
+func _on_menu_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")

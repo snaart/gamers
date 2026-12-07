@@ -155,5 +155,9 @@ alignment = 2
 [node name="Retry" type="Button" parent="HUD/Actions"]
 text = "Заново"
 
+[node name="Menu" type="Button" parent="HUD/Actions"]
+text = "Карта"
+
 [connection signal="timeout" from="ShotTimer" to="." method="_on_shot_timeout"]
 [connection signal="pressed" from="HUD/Actions/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="HUD/Actions/Menu" to="." method="_on_menu_pressed"]
