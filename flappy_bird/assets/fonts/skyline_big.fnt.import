@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://dgeyshvejd87e"
+path="res://.godot/imported/skyline_big.fnt-650d981d2b93f70b333378c852a2483c.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/skyline_big.fnt"
+dest_files=["res://.godot/imported/skyline_big.fnt-650d981d2b93f70b333378c852a2483c.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

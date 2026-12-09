@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/background.gd" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sky.svg" id="2_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/clouds.svg" id="3_clouds"]
+[ext_resource type="Texture2D" path="res://assets/sprites/city_far.svg" id="4_city"]
+[ext_resource type="Texture2D" path="res://assets/sprites/houses.svg" id="5_houses"]
+
+[node name="Background" type="Node2D"]
+script = ExtResource("1_bg")
+
+[node name="Sky" type="Sprite2D" parent="."]
+texture = ExtResource("2_sky")
+centered = false
+
+[node name="Clouds" type="Parallax2D" parent="."]
+repeat_size = Vector2(480, 0)
+repeat_times = 6
+
+[node name="Sprite" type="Sprite2D" parent="Clouds"]
+position = Vector2(0, 20)
+texture = ExtResource("3_clouds")
+centered = false
+
+[node name="City" type="Parallax2D" parent="."]
+repeat_size = Vector2(480, 0)
+repeat_times = 6
+
+[node name="Sprite" type="Sprite2D" parent="City"]
+position = Vector2(0, 480)
+texture = ExtResource("4_city")
+centered = false
+
+[node name="Houses" type="Parallax2D" parent="."]
+z_index = 5
+repeat_size = Vector2(480, 0)
+repeat_times = 6
+
+[node name="Sprite" type="Sprite2D" parent="Houses"]
+position = Vector2(0, 640)
+texture = ExtResource("5_houses")
+centered = false

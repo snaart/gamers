@@ -1,0 +1,141 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/plane.svg" id="2_plane"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 8.0
+height = 92.0
+
+[sub_resource type="Gradient" id="Gradient_soft"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft"]
+gradient = SubResource("Gradient_soft")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_explosion"]
+offsets = PackedFloat32Array(0, 0.1, 0.3, 0.5, 0.75, 1)
+colors = PackedColorArray(1, 1, 0.9, 1, 1, 0.9, 0.4, 0.95, 1, 0.5, 0.1, 0.85, 0.75, 0.2, 0.08, 0.7, 0.22, 0.2, 0.2, 0.55, 0.3, 0.3, 0.3, 0)
+
+[sub_resource type="Gradient" id="Gradient_explosion_initial"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.85, 0.55, 0.45, 1, 0.45, 0.25, 0.2, 1)
+
+[sub_resource type="Curve" id="Curve_explosion"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.6), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_fire"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.55, 0.12, 0.9, 0.7, 0.15, 0.05, 0)
+
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(0.25, 0.22, 0.2, 0, 0.2, 0.19, 0.18, 0.75, 0.55, 0.55, 0.57, 0)
+
+[sub_resource type="Curve" id="Curve_smoke"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_debris"]
+colors = PackedColorArray(0.25, 0.25, 0.28, 1, 0.1, 0.1, 0.1, 0)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_plane")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+position = Vector2(2, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="Smoke" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 60
+lifetime = 3.2
+local_coords = false
+texture = SubResource("GradientTexture2D_soft")
+emission_shape = 1
+emission_sphere_radius = 14.0
+direction = Vector2(0.2, -1)
+spread = 18.0
+gravity = Vector2(25, -45)
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0
+damping_min = 10.0
+damping_max = 20.0
+scale_amount_min = 1.0
+scale_amount_max = 1.7
+scale_amount_curve = SubResource("Curve_smoke")
+color_ramp = SubResource("Gradient_smoke")
+
+[node name="Fire" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 40
+lifetime = 0.6
+local_coords = false
+texture = SubResource("GradientTexture2D_soft")
+emission_shape = 3
+emission_rect_extents = Vector2(30, 6)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, -260)
+initial_velocity_min = 30.0
+initial_velocity_max = 80.0
+scale_amount_min = 0.35
+scale_amount_max = 0.7
+color_ramp = SubResource("Gradient_fire")
+
+[node name="Debris" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 24
+lifetime = 1.4
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+direction = Vector2(0, -1)
+spread = 120.0
+gravity = Vector2(0, 900)
+initial_velocity_min = 180.0
+initial_velocity_max = 420.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+scale_amount_min = 3.0
+scale_amount_max = 7.0
+color_ramp = SubResource("Gradient_debris")
+
+[node name="Explosion" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 110
+lifetime = 1.3
+one_shot = true
+lifetime_randomness = 0.6
+explosiveness = 1.0
+local_coords = false
+texture = SubResource("GradientTexture2D_soft")
+emission_shape = 1
+emission_sphere_radius = 24.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -90)
+initial_velocity_min = 120.0
+initial_velocity_max = 480.0
+damping_min = 380.0
+damping_max = 600.0
+scale_amount_min = 0.35
+scale_amount_max = 1.25
+scale_amount_curve = SubResource("Curve_explosion")
+color_ramp = SubResource("Gradient_explosion")
+color_initial_ramp = SubResource("Gradient_explosion_initial")
+hue_variation_min = -0.04
+hue_variation_max = 0.04

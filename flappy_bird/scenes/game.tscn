@@ -1,0 +1,224 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/background.tscn" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="4_hud"]
+[ext_resource type="FontFile" path="res://assets/fonts/skyline_big.fnt" id="9_big"]
+[ext_resource type="FontFile" path="res://assets/fonts/skyline_big_gold.fnt" id="9_big_gold"]
+[ext_resource type="FontFile" path="res://assets/fonts/skyline_small_gold.fnt" id="9_small_gold"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="Background" parent="." instance=ExtResource("2_bg")]
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+z_index = 10
+position = Vector2(320, 300)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")
+
+[node name="Flash" type="ColorRect" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Score" type="Label" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("9_big")
+theme_override_font_sizes/font_size = 55
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseButton" type="Button" parent="HUD"]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -76.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 76.0
+grow_horizontal = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+text = "II"
+
+[node name="ReadyScreen" type="VBoxContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 130.0
+offset_bottom = 300.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="HUD/ReadyScreen"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_big_gold")
+theme_override_font_sizes/font_size = 55
+text = "GET READY"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="HUD/ReadyScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "TAP OR SPACE TO FLY UP"
+horizontal_alignment = 1
+
+[node name="Goal" type="Label" parent="HUD/ReadyScreen"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "PASS 30 TOWERS TO WIN"
+horizontal_alignment = 1
+
+[node name="PauseScreen" type="ColorRect" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.1, 0.2, 0.55)
+
+[node name="Center" type="CenterContainer" parent="HUD/PauseScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/PauseScreen/Center"]
+layout_mode = 2
+
+[node name="Box" type="VBoxContainer" parent="HUD/PauseScreen/Center/Panel"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="HUD/PauseScreen/Center/Panel/Box"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_big_gold")
+theme_override_font_sizes/font_size = 55
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseScreen/Center/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "RESUME"
+
+[node name="PauseMenuButton" type="Button" parent="HUD/PauseScreen/Center/Panel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "MENU"
+
+[node name="ResultScreen" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="HUD/ResultScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResultPanel" type="VBoxContainer" parent="HUD/ResultScreen/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ResultTitle" type="Label" parent="HUD/ResultScreen/Center/ResultPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_big_gold")
+theme_override_font_sizes/font_size = 55
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Board" type="PanelContainer" parent="HUD/ResultScreen/Center/ResultPanel"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="HUD/ResultScreen/Center/ResultPanel/Board"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="ScoreCaption" type="Label" parent="HUD/ResultScreen/Center/ResultPanel/Board/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("9_small_gold")
+theme_override_font_sizes/font_size = 32
+text = "SCORE"
+
+[node name="ResultScore" type="Label" parent="HUD/ResultScreen/Center/ResultPanel/Board/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("9_big")
+theme_override_font_sizes/font_size = 55
+text = "0"
+horizontal_alignment = 2
+
+[node name="BestCaption" type="Label" parent="HUD/ResultScreen/Center/ResultPanel/Board/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("9_small_gold")
+theme_override_font_sizes/font_size = 32
+text = "BEST"
+
+[node name="ResultBest" type="Label" parent="HUD/ResultScreen/Center/ResultPanel/Board/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("9_big")
+theme_override_font_sizes/font_size = 55
+text = "0"
+horizontal_alignment = 2
+
+[node name="NewBest" type="Label" parent="HUD/ResultScreen/Center/ResultPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_small_gold")
+theme_override_font_sizes/font_size = 32
+text = "NEW RECORD!"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/ResultScreen/Center/ResultPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="HUD/ResultScreen/Center/ResultPanel/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "RETRY"
+
+[node name="MenuButton" type="Button" parent="HUD/ResultScreen/Center/ResultPanel/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MENU"

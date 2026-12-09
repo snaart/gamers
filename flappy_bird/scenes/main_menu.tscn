@@ -1,0 +1,94 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/background.tscn" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/plane.svg" id="3_plane"]
+[ext_resource type="FontFile" path="res://assets/fonts/skyline_big.fnt" id="9_big"]
+[ext_resource type="FontFile" path="res://assets/fonts/skyline_big_gold.fnt" id="9_big_gold"]
+[ext_resource type="FontFile" path="res://assets/fonts/skyline_small_gold.fnt" id="9_small_gold"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_menu")
+
+[node name="Background" parent="." instance=ExtResource("2_bg")]
+
+[node name="Plane" type="Sprite2D" parent="."]
+z_index = 10
+position = Vector2(640, 245)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("3_plane")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="HBoxContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 150.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Line1" type="Label" parent="UI/Root/Title"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_big")
+theme_override_font_sizes/font_size = 82
+text = "SKYLINE"
+horizontal_alignment = 1
+
+[node name="Line2" type="Label" parent="UI/Root/Title"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_big_gold")
+theme_override_font_sizes/font_size = 82
+text = "JET"
+horizontal_alignment = 1
+
+[node name="Menu" type="VBoxContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_top = 320.0
+offset_right = 190.0
+offset_bottom = 620.0
+grow_horizontal = 2
+theme_override_constants/separation = 16
+
+[node name="Best" type="Label" parent="UI/Root/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_small_gold")
+theme_override_font_sizes/font_size = 32
+text = "BEST  0"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="UI/Root/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "PLAY"
+
+[node name="QuitButton" type="Button" parent="UI/Root/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "QUIT"
+
+[node name="Goal" type="Label" parent="UI/Root/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "PASS 30 TOWERS TO WIN"
+horizontal_alignment = 1

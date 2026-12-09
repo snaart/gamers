@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://fq0hj231rdle"
+path="res://.godot/imported/skyline_small_gold.fnt-1edc027ebe3c03223ead593d54878330.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/skyline_small_gold.fnt"
+dest_files=["res://.godot/imported/skyline_small_gold.fnt-1edc027ebe3c03223ead593d54878330.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

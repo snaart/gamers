@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/skyscraper_pair.gd" id="1_pair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/skyscraper.svg" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tower"]
+size = Vector2(86, 640)
+
+[node name="SkyscraperPair" type="Node2D"]
+script = ExtResource("1_pair")
+
+[node name="Top" type="Area2D" parent="."]
+position = Vector2(0, -95)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Sprite" type="Sprite2D" parent="Top"]
+position = Vector2(0, -320)
+texture = ExtResource("2_tex")
+flip_v = true
+
+[node name="Shape" type="CollisionShape2D" parent="Top"]
+position = Vector2(0, -320)
+shape = SubResource("RectangleShape2D_tower")
+
+[node name="Bottom" type="Area2D" parent="."]
+position = Vector2(0, 95)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Sprite" type="Sprite2D" parent="Bottom"]
+position = Vector2(0, 320)
+texture = ExtResource("2_tex")
+
+[node name="Shape" type="CollisionShape2D" parent="Bottom"]
+position = Vector2(0, 320)
+shape = SubResource("RectangleShape2D_tower")
