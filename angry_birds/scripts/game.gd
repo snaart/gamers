@@ -77,6 +77,18 @@ func _load_capsule(index: int) -> void:
 	hint.text = "%s · потяни и отпусти. Пробел в полёте: %s." % [NAMES[index], ABILITIES[index]]
 
 
+func _input(event: InputEvent) -> void:
+	if won or not dragging or not event is InputEventMouse:
+		return
+	var pointer := _world_position(event)
+	if event is InputEventMouseMotion:
+		_aim(pointer)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		_aim(pointer)
+		dragging = false
+		_launch()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if won or not is_instance_valid(capsule):
 		return
@@ -86,14 +98,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			shot_timer.start()
 			hint.text = "%s · способность использована." % NAMES[selected]
 		return
-	if event is InputEventMouseMotion and dragging:
-		_aim(_world_position(event))
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			dragging = _world_position(event).distance_to(capsule.position) <= 25.0
-		elif dragging:
-			dragging = false
-			_launch()
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		dragging = _world_position(event).distance_to(capsule.position) <= 25.0
 
 
 func _world_position(event: InputEventMouse) -> Vector2:
