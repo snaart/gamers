@@ -21,6 +21,7 @@ const ABILITIES := ["лазеры вокруг", "рывок вперёд", "п�
 @onready var status: Label = $HUD/Info/Status
 @onready var hint: Label = $HUD/Info/Hint
 @onready var shot_timer: Timer = $ShotTimer
+@onready var normal_time_scale := Engine.time_scale
 
 var gravity := float(ProjectSettings.get_setting("physics/2d/default_gravity"))
 var available: Array[int] = [0, 1, 2]
@@ -130,6 +131,7 @@ func _launch() -> void:
 	available.erase(selected)
 	for button in queue.get_children():
 		button.disabled = true
+	Engine.time_scale = normal_time_scale * flight_time_scale
 	capsule.launch(velocity)
 	shot_timer.start()
 
@@ -141,6 +143,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_shot_timeout() -> void:
+	Engine.time_scale = normal_time_scale
 	if won:
 		return
 	if available.is_empty():
@@ -176,3 +179,7 @@ func _on_retry_pressed() -> void:
 
 func _on_menu_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = normal_time_scale
