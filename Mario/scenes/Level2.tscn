@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Main.tscn" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="2_enemy"]
+
+[node name="Level2" instance=ExtResource("1_main")]
+level_number = 2
+level_name = "Облачный перевал"
+next_level = "res://scenes/Level3.tscn"
+sky_color = Color(0.55, 0.65, 0.86, 1)
+hill_tint = Color(0.80, 0.85, 1.15, 1)
+ground_gaps = Array[Vector2i]([Vector2i(14, 16), Vector2i(31, 33)])
+extra_coins = PackedVector2Array(1080, 620, 1160, 520, 1240, 520, 1320, 620, 2440, 620, 2520, 520, 2600, 520, 2680, 620)
+
+[node name="Platform1" parent="." index="3"]
+position = Vector2(400, 575)
+
+[node name="Platform2" parent="." index="4"]
+position = Vector2(625, 500)
+
+[node name="Platform3" parent="." index="5"]
+position = Vector2(990, 570)
+
+[node name="Platform4" parent="." index="6"]
+position = Vector2(1430, 575)
+
+[node name="Platform5" parent="." index="7"]
+position = Vector2(1700, 515)
+
+[node name="Platform6" parent="." index="8"]
+position = Vector2(2020, 575)
+
+[node name="Platform7" parent="." index="9"]
+position = Vector2(2260, 510)
+
+[node name="Enemy1" parent="." index="12"]
+position = Vector2(770, 664)
+patrol_distance = 85.0
+
+[node name="Enemy2" parent="." index="13"]
+position = Vector2(1535, 664)
+patrol_distance = 80.0
+
+[node name="Enemy3" parent="." index="14"]
+position = Vector2(2910, 664)
+patrol_distance = 115.0
+
+[node name="Turtle1" parent="." index="16"]
+position = Vector2(980, 664)
+patrol_distance = 65.0
+
+[node name="Turtle2" parent="." index="17"]
+position = Vector2(2200, 664)
+patrol_distance = 115.0
+
+[node name="Enemy4" parent="." index="18" instance=ExtResource("2_enemy")]
+position = Vector2(3380, 664)
+patrol_distance = 100.0

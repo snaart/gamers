@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/PipePlant.gd" id="1_plant"]
+[ext_resource type="Texture2D" path="res://assets/plant_pipe.svg" id="2_pipe"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pipe_plant_closed.svg" id="3_closed"]
+[ext_resource type="Texture2D" path="res://assets/enemies/pipe_plant_open.svg" id="4_open"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_plant"]
+animations = [{
+"frames": [{"duration": 2.0, "texture": ExtResource("3_closed")}, {"duration": 1.0, "texture": ExtResource("4_open")}],
+"loop": true,
+"name": &"bite",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_head"]
+size = Vector2(52, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(98, 234)
+
+[node name="PlantPipe" type="Node2D"]
+
+[node name="Plant" type="Area2D" parent="."]
+position = Vector2(0, -189)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+script = ExtResource("1_plant")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Plant"]
+sprite_frames = SubResource("SpriteFrames_plant")
+animation = &"bite"
+
+[node name="Head" type="CollisionShape2D" parent="Plant"]
+position = Vector2(0, -19)
+shape = SubResource("RectangleShape2D_head")
+
+[node name="Pipe" type="StaticBody2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="Pipe"]
+position = Vector2(0, -118.5)
+texture = ExtResource("2_pipe")
+
+[node name="Body" type="CollisionShape2D" parent="Pipe"]
+position = Vector2(0, -117)
+shape = SubResource("RectangleShape2D_body")
