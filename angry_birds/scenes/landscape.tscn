@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/clouds.svg" id="1"]
+[ext_resource type="Texture2D" path="res://art/hills.svg" id="2"]
+
+[node name="Landscape" type="Node2D"]
+z_index = -10
+
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.18, 0.12)
+
+[node name="Sprite2D" type="Sprite2D" parent="Clouds"]
+position = Vector2(0, -23)
+texture = ExtResource("1")
+centered = false
+
+[node name="Hills" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.43, 0.32)
+
+[node name="Sprite2D" type="Sprite2D" parent="Hills"]
+position = Vector2(0, 255)
+texture = ExtResource("2")
+centered = false

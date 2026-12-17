@@ -1,0 +1,163 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/landscape.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://art/sling.svg" id="3"]
+[ext_resource type="Texture2D" path="res://art/spark.svg" id="4"]
+[ext_resource type="Texture2D" path="res://art/swift.svg" id="5"]
+[ext_resource type="Texture2D" path="res://art/comet.svg" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/layout_1.tscn" id="7"]
+
+[sub_resource type="RectangleShape2D" id="GroundShape"]
+size = Vector2(2600, 112)
+
+[sub_resource type="RectangleShape2D" id="EdgeShape"]
+size = Vector2(24, 1040)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1")
+layout = ExtResource("7")
+level_name = "Мшистая пристань"
+capsule_textures = Array[Texture2D]([ExtResource("4"), ExtResource("5"), ExtResource("6")])
+
+[node name="Landscape" parent="." instance=ExtResource("2")]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(1300, 490)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Soil" type="Polygon2D" parent="Ground"]
+color = Color(0.39, 0.29, 0.25, 1)
+polygon = PackedVector2Array(-1300, -56, 1300, -56, 1300, 56, -1300, 56)
+
+[node name="Grass" type="Polygon2D" parent="Ground"]
+color = Color(0.24, 0.41, 0.34, 1)
+polygon = PackedVector2Array(-1300, -56, 1300, -56, 1300, -42, -1300, -42)
+
+[node name="Edges" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Edges"]
+position = Vector2(-12, 0)
+shape = SubResource("EdgeShape")
+
+[node name="Right" type="CollisionShape2D" parent="Edges"]
+position = Vector2(1532, 0)
+shape = SubResource("EdgeShape")
+
+[node name="Sling" type="Sprite2D" parent="."]
+position = Vector2(170, 370)
+texture = ExtResource("3")
+
+[node name="Band" type="Line2D" parent="."]
+points = PackedVector2Array(145, 328, 170, 344, 196, 328)
+width = 6.0
+default_color = Color(0.23, 0.17, 0.14, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Perch" type="Marker2D" parent="."]
+position = Vector2(170, 344)
+
+[node name="QueueLabel" type="Label" parent="."]
+offset_left = 25.0
+offset_top = 367.0
+theme_override_font_sizes/font_size = 14
+text = "В очереди"
+mouse_filter = 2
+
+[node name="Queue" type="HBoxContainer" parent="."]
+offset_left = 23.0
+offset_top = 391.0
+theme_override_constants/separation = 6
+
+[node name="Trajectory" type="Node2D" parent="."]
+visible = false
+z_index = 2
+
+[node name="Dot1" type="Polygon2D" parent="Trajectory"]
+color = Color(0.13, 0.28, 0.27, 0.93)
+polygon = PackedVector2Array(-3, -1.5, -1.5, -3, 1.5, -3, 3, -1.5, 3, 1.5, 1.5, 3, -1.5, 3, -3, 1.5)
+
+[node name="Dot2" type="Polygon2D" parent="Trajectory"]
+color = Color(0.13, 0.28, 0.27, 0.85)
+polygon = PackedVector2Array(-3, -1.5, -1.5, -3, 1.5, -3, 3, -1.5, 3, 1.5, 1.5, 3, -1.5, 3, -3, 1.5)
+
+[node name="Dot3" type="Polygon2D" parent="Trajectory"]
+color = Color(0.13, 0.28, 0.27, 0.78)
+polygon = PackedVector2Array(-3, -1.5, -1.5, -3, 1.5, -3, 3, -1.5, 3, 1.5, 1.5, 3, -1.5, 3, -3, 1.5)
+
+[node name="Dot4" type="Polygon2D" parent="Trajectory"]
+color = Color(0.13, 0.28, 0.27, 0.7)
+polygon = PackedVector2Array(-3, -1.5, -1.5, -3, 1.5, -3, 3, -1.5, 3, 1.5, 1.5, 3, -1.5, 3, -3, 1.5)
+
+[node name="Dot5" type="Polygon2D" parent="Trajectory"]
+color = Color(0.13, 0.28, 0.27, 0.62)
+polygon = PackedVector2Array(-3, -1.5, -1.5, -3, 1.5, -3, 3, -1.5, 3, 1.5, 1.5, 3, -1.5, 3, -3, 1.5)
+
+[node name="Dot6" type="Polygon2D" parent="Trajectory"]
+color = Color(0.13, 0.28, 0.27, 0.55)
+polygon = PackedVector2Array(-3, -1.5, -1.5, -3, 1.5, -3, 3, -1.5, 3, 1.5, 1.5, 3, -1.5, 3, -3, 1.5)
+
+[node name="Dot7" type="Polygon2D" parent="Trajectory"]
+color = Color(0.13, 0.28, 0.27, 0.47)
+polygon = PackedVector2Array(-3, -1.5, -1.5, -3, 1.5, -3, 3, -1.5, 3, 1.5, 1.5, 3, -1.5, 3, -3, 1.5)
+
+[node name="Dot8" type="Polygon2D" parent="Trajectory"]
+color = Color(0.13, 0.28, 0.27, 0.4)
+polygon = PackedVector2Array(-3, -1.5, -1.5, -3, 1.5, -3, 3, -1.5, 3, 1.5, 1.5, 3, -1.5, 3, -3, 1.5)
+
+[node name="Dot9" type="Polygon2D" parent="Trajectory"]
+color = Color(0.13, 0.28, 0.27, 0.33)
+polygon = PackedVector2Array(-3, -1.5, -1.5, -3, 1.5, -3, 3, -1.5, 3, 1.5, 1.5, 3, -1.5, 3, -3, 1.5)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(480, 270)
+limit_left = 0
+limit_top = -260
+limit_right = 1520
+limit_bottom = 540
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="ShotTimer" type="Timer" parent="."]
+wait_time = 4.2
+one_shot = true
+ignore_time_scale = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Info" type="VBoxContainer" parent="HUD"]
+offset_left = 28.0
+offset_top = 18.0
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="HUD/Info"]
+theme_override_font_sizes/font_size = 34
+
+[node name="Status" type="Label" parent="HUD/Info"]
+
+[node name="Hint" type="Label" parent="HUD/Info"]
+theme_override_font_sizes/font_size = 16
+
+[node name="Actions" type="HBoxContainer" parent="HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -214.0
+offset_top = 23.0
+offset_right = -24.0
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="Retry" type="Button" parent="HUD/Actions"]
+text = "Заново"
+
+[node name="Menu" type="Button" parent="HUD/Actions"]
+text = "Карта"
+
+[connection signal="timeout" from="ShotTimer" to="." method="_on_shot_timeout"]
+[connection signal="pressed" from="HUD/Actions/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="HUD/Actions/Menu" to="." method="_on_menu_pressed"]

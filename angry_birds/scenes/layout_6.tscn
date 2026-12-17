@@ -1,0 +1,79 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/beam.tscn" id="beam"]
+[ext_resource type="PackedScene" path="res://scenes/crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/robot.tscn" id="robot"]
+[ext_resource type="PackedScene" path="res://scenes/stone.tscn" id="stone"]
+[ext_resource type="Texture2D" path="res://art/bridgework.svg" id="bridgework"]
+
+[node name="Outpost" type="Node2D"]
+
+[node name="Facade1" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(711, 434)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("bridgework")
+offset = Vector2(0, -113)
+modulate = Color(0.9, 0.94, 0.95, 0.8)
+
+[node name="Facade2" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(1065, 434)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("bridgework")
+offset = Vector2(0, -113)
+modulate = Color(0.9, 0.94, 0.95, 0.8)
+
+[node name="Crate1" parent="." instance=ExtResource("crate")]
+position = Vector2(654, 410)
+
+[node name="Stone2" parent="." instance=ExtResource("stone")]
+position = Vector2(750, 410)
+
+[node name="Beam3" parent="." instance=ExtResource("beam")]
+position = Vector2(702, 374)
+
+[node name="Robot4" parent="." instance=ExtResource("robot")]
+position = Vector2(702, 413)
+
+[node name="Stone5" parent="." instance=ExtResource("stone")]
+position = Vector2(801, 410)
+
+[node name="Crate6" parent="." instance=ExtResource("crate")]
+position = Vector2(801, 362)
+
+[node name="Stone7" parent="." instance=ExtResource("stone")]
+position = Vector2(897, 410)
+
+[node name="Stone8" parent="." instance=ExtResource("stone")]
+position = Vector2(897, 362)
+
+[node name="Beam9" parent="." instance=ExtResource("beam")]
+position = Vector2(849, 326)
+
+[node name="Robot10" parent="." instance=ExtResource("robot")]
+position = Vector2(849, 293)
+
+[node name="Stone11" parent="." instance=ExtResource("stone")]
+position = Vector2(981, 410)
+
+[node name="Stone12" parent="." instance=ExtResource("stone")]
+position = Vector2(981, 362)
+
+[node name="Crate13" parent="." instance=ExtResource("crate")]
+position = Vector2(981, 314)
+
+[node name="Stone14" parent="." instance=ExtResource("stone")]
+position = Vector2(1077, 410)
+
+[node name="Crate15" parent="." instance=ExtResource("crate")]
+position = Vector2(1077, 362)
+
+[node name="Stone16" parent="." instance=ExtResource("stone")]
+position = Vector2(1077, 314)
+
+[node name="Beam17" parent="." instance=ExtResource("beam")]
+position = Vector2(1029, 278)
+
+[node name="Robot18" parent="." instance=ExtResource("robot")]
+position = Vector2(1058, 245)

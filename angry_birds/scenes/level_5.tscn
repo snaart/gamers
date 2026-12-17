@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/game.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/layout_5.tscn" id="2"]
+
+[node name="Level5" instance=ExtResource("1")]
+layout = ExtResource("2")
+level_number = 5
+level_name = "Ледяной бастион"
+landscape_tint = Color(0.77, 0.93, 1.0, 1)

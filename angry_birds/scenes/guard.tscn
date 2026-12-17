@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/target.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/guard.svg" id="2"]
+[ext_resource type="Texture2D" path="res://art/guard_damaged.svg" id="3"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(38, 42)
+
+[node name="Guard" type="RigidBody2D"]
+mass = 1.1
+linear_damp = 1.1
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("1")
+enemy = true
+durability = 2
+impact_threshold = 420.0
+cracked_texture = ExtResource("3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape")
