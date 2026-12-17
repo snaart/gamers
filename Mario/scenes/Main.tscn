@@ -1,0 +1,243 @@
+[gd_scene load_steps=7 format=3 uid="uid://mario_main_tscn"]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1_player_scene"]
+
+[ext_resource type="Script" path="res://scripts/WorldArt.gd" id="2_art"]
+
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="3_enemy"]
+
+[ext_resource type="PackedScene" path="res://scenes/BreakableBlock.tscn" id="4_block"]
+
+[ext_resource type="PackedScene" path="res://scenes/PauseMenu.tscn" id="5_pause"]
+
+[ext_resource type="PackedScene" path="res://scenes/Turtle.tscn" id="7_turtle"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("2_art")
+next_level = "res://scenes/Level2.tscn"
+extra_coins = PackedVector2Array(2600, 620, 2690, 620, 2780, 620, 2870, 620, 2960, 620, 3050, 620, 3140, 620, 3230, 620)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Sky" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.1)
+
+[node name="SkyRect" type="ColorRect" parent="ParallaxBackground/Sky"]
+offset_left = -500.0
+offset_top = -200.0
+offset_right = 5000.0
+offset_bottom = 900.0
+color = Color(0.4, 0.7, 0.93, 1)
+
+[node name="Mountains" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.3, 0.0)
+
+[node name="Mountain1" type="Polygon2D" parent="ParallaxBackground/Mountains"]
+polygon = PackedVector2Array(100, 700, 350, 350, 600, 700)
+color = Color(0.55, 0.65, 0.55, 1)
+
+[node name="Mountain2" type="Polygon2D" parent="ParallaxBackground/Mountains"]
+polygon = PackedVector2Array(450, 700, 750, 300, 1050, 700)
+color = Color(0.55, 0.65, 0.55, 1)
+
+[node name="Mountain3" type="Polygon2D" parent="ParallaxBackground/Mountains"]
+polygon = PackedVector2Array(900, 700, 1150, 380, 1400, 700)
+color = Color(0.5, 0.6, 0.5, 1)
+
+[node name="Mountain4" type="Polygon2D" parent="ParallaxBackground/Mountains"]
+polygon = PackedVector2Array(1300, 700, 1600, 320, 1900, 700)
+color = Color(0.55, 0.65, 0.55, 1)
+
+[node name="Mountain5" type="Polygon2D" parent="ParallaxBackground/Mountains"]
+polygon = PackedVector2Array(1800, 700, 2100, 350, 2400, 700)
+color = Color(0.5, 0.6, 0.5, 1)
+
+[node name="Bushes" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.6, 0.0)
+
+[node name="Bush1" type="Polygon2D" parent="ParallaxBackground/Bushes"]
+polygon = PackedVector2Array(150, 680, 175, 650, 200, 640, 225, 650, 250, 680)
+color = Color(0.2, 0.6, 0.2, 1)
+
+[node name="Bush2" type="Polygon2D" parent="ParallaxBackground/Bushes"]
+polygon = PackedVector2Array(550, 680, 575, 645, 610, 632, 645, 645, 670, 680)
+color = Color(0.2, 0.6, 0.2, 1)
+
+[node name="Bush3" type="Polygon2D" parent="ParallaxBackground/Bushes"]
+polygon = PackedVector2Array(1000, 680, 1030, 645, 1060, 630, 1090, 645, 1120, 680)
+color = Color(0.25, 0.65, 0.2, 1)
+
+[node name="Bush4" type="Polygon2D" parent="ParallaxBackground/Bushes"]
+polygon = PackedVector2Array(1500, 680, 1525, 650, 1555, 638, 1585, 650, 1610, 680)
+color = Color(0.2, 0.6, 0.2, 1)
+
+[node name="GroundTiles" type="TileMapLayer" parent="."]
+position = Vector2(0, 40)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 680)
+
+[node name="Platform1" type="Node2D" parent="."]
+position = Vector2(400, 560)
+
+[node name="Brick1" parent="Platform1" instance=ExtResource("4_block")]
+position = Vector2(-80, 0)
+
+[node name="Brick2" parent="Platform1" instance=ExtResource("4_block")]
+position = Vector2(-40, 0)
+bonus_kind = "mushroom"
+
+[node name="Brick3" parent="Platform1" instance=ExtResource("4_block")]
+position = Vector2(0, 0)
+
+[node name="Brick4" parent="Platform1" instance=ExtResource("4_block")]
+position = Vector2(40, 0)
+
+[node name="Brick5" parent="Platform1" instance=ExtResource("4_block")]
+position = Vector2(80, 0)
+
+[node name="Platform2" type="Node2D" parent="."]
+position = Vector2(700, 460)
+
+[node name="Brick1" parent="Platform2" instance=ExtResource("4_block")]
+position = Vector2(-80, 0)
+
+[node name="Brick2" parent="Platform2" instance=ExtResource("4_block")]
+position = Vector2(-40, 0)
+
+[node name="Brick3" parent="Platform2" instance=ExtResource("4_block")]
+position = Vector2(0, 0)
+
+[node name="Brick4" parent="Platform2" instance=ExtResource("4_block")]
+position = Vector2(40, 0)
+
+[node name="Brick5" parent="Platform2" instance=ExtResource("4_block")]
+position = Vector2(80, 0)
+
+[node name="Platform3" type="Node2D" parent="."]
+position = Vector2(1000, 460)
+
+[node name="Brick1" parent="Platform3" instance=ExtResource("4_block")]
+position = Vector2(-80, 0)
+
+[node name="Brick2" parent="Platform3" instance=ExtResource("4_block")]
+position = Vector2(-40, 0)
+
+[node name="Brick3" parent="Platform3" instance=ExtResource("4_block")]
+position = Vector2(0, 0)
+
+[node name="Brick4" parent="Platform3" instance=ExtResource("4_block")]
+position = Vector2(40, 0)
+bonus_kind = "star"
+
+[node name="Brick5" parent="Platform3" instance=ExtResource("4_block")]
+position = Vector2(80, 0)
+
+[node name="Platform4" type="Node2D" parent="."]
+position = Vector2(1350, 560)
+
+[node name="Brick1" parent="Platform4" instance=ExtResource("4_block")]
+position = Vector2(-80, 0)
+
+[node name="Brick2" parent="Platform4" instance=ExtResource("4_block")]
+position = Vector2(-40, 0)
+
+[node name="Brick3" parent="Platform4" instance=ExtResource("4_block")]
+position = Vector2(0, 0)
+
+[node name="Brick4" parent="Platform4" instance=ExtResource("4_block")]
+position = Vector2(40, 0)
+
+[node name="Brick5" parent="Platform4" instance=ExtResource("4_block")]
+position = Vector2(80, 0)
+
+[node name="Platform5" type="Node2D" parent="."]
+position = Vector2(1650, 500)
+
+[node name="Brick1" parent="Platform5" instance=ExtResource("4_block")]
+position = Vector2(-80, 0)
+
+[node name="Brick2" parent="Platform5" instance=ExtResource("4_block")]
+position = Vector2(-40, 0)
+
+[node name="Brick3" parent="Platform5" instance=ExtResource("4_block")]
+position = Vector2(0, 0)
+
+[node name="Brick4" parent="Platform5" instance=ExtResource("4_block")]
+position = Vector2(40, 0)
+
+[node name="Brick5" parent="Platform5" instance=ExtResource("4_block")]
+position = Vector2(80, 0)
+
+[node name="Platform6" type="Node2D" parent="."]
+position = Vector2(1950, 570)
+
+[node name="Brick1" parent="Platform6" instance=ExtResource("4_block")]
+position = Vector2(-80, 0)
+
+[node name="Brick2" parent="Platform6" instance=ExtResource("4_block")]
+position = Vector2(-40, 0)
+
+[node name="Brick3" parent="Platform6" instance=ExtResource("4_block")]
+position = Vector2(0, 0)
+
+[node name="Brick4" parent="Platform6" instance=ExtResource("4_block")]
+position = Vector2(40, 0)
+
+[node name="Brick5" parent="Platform6" instance=ExtResource("4_block")]
+position = Vector2(80, 0)
+
+[node name="Platform7" type="Node2D" parent="."]
+position = Vector2(2300, 510)
+
+[node name="Brick1" parent="Platform7" instance=ExtResource("4_block")]
+position = Vector2(-80, 0)
+
+[node name="Brick2" parent="Platform7" instance=ExtResource("4_block")]
+position = Vector2(-40, 0)
+
+[node name="Brick3" parent="Platform7" instance=ExtResource("4_block")]
+position = Vector2(0, 0)
+
+[node name="Brick4" parent="Platform7" instance=ExtResource("4_block")]
+position = Vector2(40, 0)
+
+[node name="Brick5" parent="Platform7" instance=ExtResource("4_block")]
+position = Vector2(80, 0)
+
+[node name="Player" parent="." instance=ExtResource("1_player_scene")]
+position = Vector2(200, 620)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Controls" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 700.0
+offset_bottom = 56.0
+text = "← →  движение     Shift  бег     Space  прыжок"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+
+[node name="Enemy1" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(650, 664)
+
+[node name="Enemy2" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(1500, 664)
+
+[node name="Enemy3" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(2750, 664)
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+
+
+
+
+[node name="Turtle1" parent="." instance=ExtResource("7_turtle")]
+position = Vector2(950, 664)
+
+[node name="Turtle2" parent="." instance=ExtResource("7_turtle")]
+position = Vector2(2450, 664)
