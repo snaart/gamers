@@ -1,5 +1,5 @@
 extends Node
 
-var is_pvp: bool = false # false = с ботом, true = вдвоем
-var difficulty: String = "medium" # "easy", "medium", "hard"
-var selected_background: Texture2D # Сюда сохраним выбранный фон
+var is_pvp: bool = false
+var difficulty: String = "medium"
+var selected_background: Texture2D

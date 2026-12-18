@@ -32,14 +32,17 @@ script = ExtResource("1_con2f")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1441078172]
 layout_mode = 0
-offset_right = 1149.0
-offset_bottom = 643.0
+offset_right = 1152.0
+offset_bottom = 648.0
+expand_mode = 1
+stretch_mode = 6
 texture = ExtResource("1_vjb58")
 
 [node name="MainMenu" type="VBoxContainer" parent="." unique_id=1160009415]
-layout_mode = 0
-offset_right = 1145.0
-offset_bottom = 633.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 theme_override_constants/separation = 40
 alignment = 1
 
@@ -76,9 +79,10 @@ text = "Exit"
 
 [node name="DifficultyMenu" type="VBoxContainer" parent="." unique_id=988589761]
 visible = false
-layout_mode = 0
-offset_right = 1145.0
-offset_bottom = 633.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 theme_override_constants/separation = 40
 alignment = 1
 
@@ -124,9 +128,10 @@ text = "BACK"
 
 [node name="BackgroundMenu" type="VBoxContainer" parent="." unique_id=772053711]
 visible = false
-layout_mode = 0
-offset_right = 1145.0
-offset_bottom = 633.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 theme_override_constants/separation = 40
 alignment = 1
 

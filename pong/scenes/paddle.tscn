@@ -1,0 +1,18 @@
+[gd_scene format=3 ]
+
+[ext_resource type="Texture2D" uid="uid://cb6axi1nk5ajh" path="res://assets/paddle-green.png" id="1_3vyb7"]
+[ext_resource type="Script" path="res://scripts/paddle.gd" id="1_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(28, 124)
+
+[node name="Paddle" type="CharacterBody2D" groups=["paddles"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_g2els")
+
+[node name="PaddleSprite" type="Sprite2D" parent="." unique_id=2080664595]
+texture = ExtResource("1_3vyb7")
+
+[node name="PaddleCollision" type="CollisionShape2D" parent="." unique_id=1547072454]
+shape = SubResource("RectangleShape2D_g2els")

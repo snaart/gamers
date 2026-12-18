@@ -1,53 +1,47 @@
 extends CharacterBody2D
 
-var initial_speed: float = 400.0
-var max_speed: float = 1100.0       # Потолок скорости, чтобы мяч не проходил сквозь коллизии
-var current_speed: float = initial_speed
-var start_pos: Vector2 = Vector2(576, 324)
+const INITIAL_SPEED = 400.0
+const MAX_SPEED = 1100.0
+const MAX_ANGLE = deg_to_rad(65.0)
+var current_speed = INITIAL_SPEED
+var active = false
+@onready var radius: float = $BallCollision.shape.radius
 
-func _ready():
-	$AnimatedSprite2D.play()
-	reset_ball()
-
-func reset_ball():
+func reset_ball(start_pos: Vector2):
 	global_position = start_pos
-	current_speed = initial_speed
-	
-	var random_dir = [-1, 1].pick_random()
-	var random_angle = randf_range(0.25, 0.5) * [-1, 1].pick_random()
-	velocity = Vector2(random_dir, random_angle).normalized() * current_speed
+	current_speed = INITIAL_SPEED
+	velocity = Vector2.ZERO
+	active = false
+
+func serve():
+	var direction = [-1, 1].pick_random()
+	var angle = randf_range(0.25, 0.5) * [-1, 1].pick_random()
+	velocity = Vector2(direction, angle).normalized() * current_speed
+	active = true
 
 func _physics_process(delta):
-	var collision = move_and_collide(velocity * delta)
-	
-	if collision:
-		# 1. Стандартный отскок от поверхности
-		velocity = velocity.bounce(collision.get_normal())
-		
+	if not active:
+		return
+	var remaining = delta
+	for i in range(4):
+		var motion = velocity * remaining
+		var collision = move_and_collide(motion)
+		if not collision:
+			break
+		remaining *= collision.get_remainder().length() / motion.length()
 		var collider = collision.get_collider()
-		
-		# 2. Проверяем, ударились ли мы о ракетку (Игрока или Врага)
-		if collider.name in ["Player", "Enemy"]:
-			var paddle_vy = collider.velocity.y # Скорость ракетки по вертикали
-			
-			# Проверяем: двигалась ли ракетка в момент соприкосновения?
-			if abs(paddle_vy) > 20.0:
-				# --- УДАР С РАЗГОНА («ХЛЁСТКИЙ УДАР») ---
-				# Добавляем импульс по оси Y в сторону движения ракетки (подкрутка угла)
-				velocity.y += paddle_vy * 0.6
-				
-				# Резкое ускорение на +15%
-				current_speed = min(current_speed * 1.15, max_speed)
-			else:
-				# --- СТАТИЧНЫЙ УДАР (ПРОСТО ПОДСТАВИЛИ) ---
-				# Обычное легкое ускорение на +5%
-				current_speed = min(current_speed * 1.05, max_speed)
-			
-			# 3. Защита: следим, чтобы угол не стал СЛИШКОМ крутым (почти 90 градусов)
-			# Горизонтальная скорость X всегда должна составлять хотя бы 35% от общей
-			var min_x_speed = current_speed * 0.35
-			if abs(velocity.x) < min_x_speed:
-				velocity.x = sign(velocity.x) * min_x_speed
-			
-			# 4. Нормализуем направление и применяем новую скорость
-			velocity = velocity.normalized() * current_speed
+		if collider.is_in_group("paddles"):
+			hit_paddle(collider)
+		else:
+			velocity = velocity.bounce(collision.get_normal())
+		if remaining < 0.0001:
+			break
+
+func hit_paddle(paddle):
+	var offset = clampf((global_position.y - paddle.global_position.y) / paddle.half_height, -1.0, 1.0)
+	var direction = -1.0 if paddle.is_right else 1.0
+	var angle = offset * MAX_ANGLE + paddle.velocity.y / MAX_SPEED * 0.6
+	angle = clampf(angle, -MAX_ANGLE, MAX_ANGLE)
+	var multiplier = 1.15 if abs(paddle.velocity.y) > 20.0 else 1.05
+	current_speed = minf(current_speed * multiplier, MAX_SPEED)
+	velocity = Vector2(direction * cos(angle), sin(angle)) * current_speed

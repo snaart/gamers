@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://cip0cedt0ygll" path="res://scenes/pause_menu.gd" id="7_u5sy4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0tnpc"]
-size = Vector2(1151, 20)
+size = Vector2(1152, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtaks"]
 size = Vector2(195, 648)
@@ -18,39 +18,48 @@ size = Vector2(195, 648)
 script = ExtResource("1_p57ef")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=896806897]
-offset_right = 1151.0
-offset_bottom = 647.0
+offset_right = 1152.0
+offset_bottom = 648.0
+expand_mode = 1
+stretch_mode = 6
 texture = ExtResource("1_uwrxv")
 
 [node name="TopWall" type="StaticBody2D" parent="." unique_id=1067502658]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=1765266157]
-position = Vector2(576, -11)
+position = Vector2(576, -10)
 shape = SubResource("RectangleShape2D_0tnpc")
 
 [node name="BottomWall" type="StaticBody2D" parent="." unique_id=1791637981]
 position = Vector2(0, 627)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=216275363]
-position = Vector2(576, 29)
+position = Vector2(576, 31)
 shape = SubResource("RectangleShape2D_0tnpc")
 
 [node name="Ball" parent="." unique_id=887334403 instance=ExtResource("2_iywne")]
-position = Vector2(580, 315)
+position = Vector2(576, 324)
+
+[node name="ServePoint" type="Marker2D" parent="."]
+position = Vector2(576, 324)
 
 [node name="Player" parent="." unique_id=425623423 instance=ExtResource("3_p57ef")]
-position = Vector2(29, 307)
+position = Vector2(29, 324)
 
 [node name="Enemy" parent="." unique_id=459081529 instance=ExtResource("4_u5sy4")]
-position = Vector2(1109, 293)
+position = Vector2(1123, 324)
 
 [node name="GoalLeft" type="Area2D" parent="." unique_id=1457520076]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GoalLeft" unique_id=970351522]
 position = Vector2(-97.5, 324)
 shape = SubResource("RectangleShape2D_vtaks")
 
 [node name="GoalRight" type="Area2D" parent="." unique_id=1267677096]
+collision_layer = 0
+collision_mask = 2
 position = Vector2(1347, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GoalRight" unique_id=23179361]
@@ -60,32 +69,86 @@ shape = SubResource("RectangleShape2D_vtaks")
 [node name="UI" type="CanvasLayer" parent="." unique_id=1621907834]
 
 [node name="PlayerScoreLabel" type="Label" parent="UI" unique_id=668602888]
-offset_left = 235.0
+anchor_left = 0.25
+anchor_right = 0.25
+offset_left = -62.0
 offset_top = 55.0
-offset_right = 328.0
+offset_right = 62.0
 offset_bottom = 119.0
+horizontal_alignment = 1
 theme_override_fonts/font = ExtResource("5_gee14")
 theme_override_font_sizes/font_size = 64
+theme_override_constants/outline_size = 5
 text = "0"
 
 [node name="EnemyScoreLabel" type="Label" parent="UI" unique_id=525118037]
-offset_left = 832.0
-offset_top = 64.0
-offset_right = 925.0
-offset_bottom = 128.0
+anchor_left = 0.75
+anchor_right = 0.75
+offset_left = -62.0
+offset_top = 55.0
+offset_right = 62.0
+offset_bottom = 119.0
+horizontal_alignment = 1
 theme_override_fonts/font = ExtResource("5_gee14")
 theme_override_font_sizes/font_size = 64
+theme_override_constants/outline_size = 5
 text = "0"
 
-[node name="GameOverLabel" type="Label" parent="UI" unique_id=127785832]
-offset_left = 254.0
-offset_top = 196.0
-offset_right = 1051.0
-offset_bottom = 386.0
+[node name="CountdownLabel" type="Label" parent="UI"]
+anchor_right = 1.0
+offset_top = 195.0
+offset_bottom = 265.0
 theme_override_fonts/font = ExtResource("5_gee14")
 theme_override_font_sizes/font_size = 64
-text = "GAME OVER!"
 horizontal_alignment = 1
+theme_override_constants/outline_size = 5
+text = "3"
+
+[node name="ControlsLabel" type="Label" parent="UI"]
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -58.0
+offset_bottom = -23.0
+theme_override_fonts/font = ExtResource("5_gee14")
+theme_override_font_sizes/font_size = 16
+theme_override_constants/outline_size = 5
+horizontal_alignment = 1
+
+[node name="ResultMenu" type="ColorRect" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.65)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/ResultMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Title" type="Label" parent="UI/ResultMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_gee14")
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+
+[node name="RematchButton" type="Button" parent="UI/ResultMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(260, 55)
+theme_override_fonts/font = ExtResource("5_gee14")
+text = "REMATCH"
+
+[node name="MenuButton" type="Button" parent="UI/ResultMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(260, 55)
+theme_override_fonts/font = ExtResource("5_gee14")
+text = "MENU"
 
 [node name="PauseMenu" type="ColorRect" parent="UI" unique_id=859034729]
 process_mode = 3
